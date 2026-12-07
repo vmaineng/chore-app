@@ -1,5 +1,5 @@
 import uuid
-from datetime import date
+from datetime import date, datetime
 from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -44,7 +44,6 @@ class UserOut(BaseModel):
 
 
 class ChoreCreate(BaseModel):
-    family_id: uuid.UUID
     assigned_to: uuid.UUID
     title: str = Field(min_length=1)
     recurrence: Literal["daily", "weekly"]
@@ -88,3 +87,41 @@ class TodayChore(BaseModel):
 class GenerateResult(BaseModel):
     date: date
     created: int
+
+
+class InstanceOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    status: str
+    completed_at: datetime | None
+
+
+class PrizeRuleCreate(BaseModel):
+    required_points: int = Field(gt=0)
+    prize: str = Field(min_length=1)
+
+
+class PrizeRuleOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    required_points: int
+    prize: str
+    active: bool
+
+
+class PrizeEarned(BaseModel):
+    prize: str
+    required_points: int
+
+
+class Progress(BaseModel):
+    kid_id: uuid.UUID
+    level: int
+    total_points: int
+    points_into_level: int
+    points_per_level: int
+    week_start: date
+    week_points: int
+    prizes_earned: list[PrizeEarned]
