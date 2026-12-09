@@ -45,25 +45,25 @@ export default function AddChoreForm({
     }
   }
 
-  const field = "w-full rounded-md border border-slate-300 bg-white px-3 py-2";
+  const label = "block text-sm font-bold";
 
   return (
     <form onSubmit={submit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-medium">
+        <label className={label}>
           Chore
           <input
-            className={field}
+            className="input mt-1"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Take out the trash"
             required
           />
         </label>
-        <label className="block text-sm font-medium">
+        <label className={label}>
           For
           <select
-            className={field}
+            className="input mt-1"
             value={kidId}
             onChange={(e) => setAssignedTo(e.target.value)}
           >
@@ -74,10 +74,10 @@ export default function AddChoreForm({
             ))}
           </select>
         </label>
-        <label className="block text-sm font-medium">
+        <label className={label}>
           Repeats
           <select
-            className={field}
+            className="input mt-1"
             value={recurrence}
             onChange={(e) =>
               setRecurrence(e.target.value as "daily" | "weekly")
@@ -88,10 +88,10 @@ export default function AddChoreForm({
           </select>
         </label>
         {recurrence === "weekly" && (
-          <label className="block text-sm font-medium">
+          <label className={label}>
             On
             <select
-              className={field}
+              className="input mt-1"
               value={weekday}
               onChange={(e) => setWeekday(Number(e.target.value))}
             >
@@ -103,32 +103,31 @@ export default function AddChoreForm({
             </select>
           </label>
         )}
-        <label className="block text-sm font-medium">
+        <label className={label}>
           Points
           <input
-            className={field}
+            className="input mt-1"
             type="number"
             min={0}
             value={points}
             onChange={(e) => setPoints(Number(e.target.value))}
           />
         </label>
-        <label className="flex items-center gap-2 pt-6 text-sm font-medium">
+        <label className="flex items-center gap-2 pt-6 text-sm font-bold">
           <input
             type="checkbox"
+            className="h-5 w-5 accent-primary"
             checked={urgent}
             onChange={(e) => setUrgent(e.target.checked)}
           />
           Urgent (shows a big red alert, like trash day)
         </label>
       </div>
-      {error && (
-        <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>
-      )}
+      {error && <p className="notice">{error}</p>}
       <button
         type="submit"
         disabled={saving || !kidId}
-        className="rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+        className="btn btn-primary"
       >
         Add chore
       </button>

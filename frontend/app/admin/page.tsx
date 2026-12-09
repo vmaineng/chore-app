@@ -17,8 +17,8 @@ import {
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="mb-4 text-lg font-semibold">{title}</h2>
+    <section className="card p-6">
+      <h2 className="mb-4 text-xl font-semibold">{title}</h2>
       {children}
     </section>
   );
@@ -78,21 +78,16 @@ export default function AdminPage() {
     <>
       <Header name={user.name} role={user.role} />
       <main className="mx-auto max-w-3xl space-y-6 px-6 py-8">
-        {error && (
-          <p className="rounded-md bg-red-50 p-4 text-red-700">{error}</p>
-        )}
+        {error && <p className="notice">{error}</p>}
 
         <Card title="Today">
           <div className="flex flex-wrap items-center gap-4">
-            <button
-              onClick={generateToday}
-              className="rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-700"
-            >
+            <button onClick={generateToday} className="btn btn-primary">
               Set up today&apos;s chores
             </button>
-            {notice && <p className="text-sm text-slate-600">{notice}</p>}
+            {notice && <p className="text-sm text-ink-soft">{notice}</p>}
           </div>
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-ink-soft">
             In production this runs automatically every night. Pressing it twice
             is safe.
           </p>
@@ -104,7 +99,7 @@ export default function AdminPage() {
 
         <Card title="Add a chore">
           {kids.length === 0 ? (
-            <p className="text-slate-500">Add a kid first.</p>
+            <p className="text-ink-soft">Add a kid first.</p>
           ) : (
             <AddChoreForm kids={kids} onAdded={load} />
           )}
@@ -112,31 +107,29 @@ export default function AdminPage() {
 
         <Card title="All chores">
           {chores.length === 0 ? (
-            <p className="text-slate-500">No chores yet.</p>
+            <p className="text-ink-soft">No chores yet.</p>
           ) : (
             <ul className="space-y-2">
               {chores.map((c) => (
                 <li
                   key={c.id}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 p-3"
+                  className="flex items-center justify-between rounded-xl border-2 border-line bg-surface2 p-3"
                 >
                   <div>
-                    <p className="font-medium">
+                    <p className="font-bold">
                       {c.title}
                       {c.urgent && (
-                        <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">
-                          URGENT
-                        </span>
+                        <span className="badge badge-danger ml-2">URGENT</span>
                       )}
                     </p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-ink-soft">
                       {kidName(c.assigned_to)} ·{" "}
                       {c.recurrence === "daily"
                         ? "Every day"
                         : `Every ${WEEKDAYS[c.weekday ?? 0]}`}
                     </p>
                   </div>
-                  <span className="text-sm text-slate-600">
+                  <span className="text-sm font-bold text-ink-soft">
                     {c.points} {c.points === 1 ? "point" : "points"}
                   </span>
                 </li>

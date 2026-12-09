@@ -47,6 +47,8 @@ export default function KidPage() {
   if (!user) return null;
 
   const urgentToDo = chores.filter((c) => c.urgent && c.status === "pending");
+  const allDone =
+    chores.length > 0 && chores.every((c) => c.status !== "pending");
   const pct = progress
     ? Math.round((progress.points_into_level / progress.points_per_level) * 100)
     : 0;
@@ -59,45 +61,51 @@ export default function KidPage() {
           <div
             key={c.instance_id}
             role="alert"
-            className="rounded-xl bg-red-600 p-6 text-center text-white shadow-lg"
+            className="alert-banner p-6 text-center"
           >
-            <p className="text-sm font-semibold uppercase tracking-widest">
-              Do this today
+            <p className="text-sm font-extrabold uppercase tracking-widest">
+              Do this today!
             </p>
-            <p className="mt-1 text-3xl font-extrabold">{c.title}</p>
+            <p className="font-display mt-1 text-3xl font-bold">{c.title}</p>
           </div>
         ))}
 
-        {error && (
-          <p className="rounded-md bg-red-50 p-4 text-red-700">{error}</p>
-        )}
+        {error && <p className="notice">{error}</p>}
 
         {progress && (
-          <section className="rounded-xl border border-slate-200 bg-white p-6">
-            <div className="flex items-baseline justify-between">
-              <h2 className="text-2xl font-bold">Level {progress.level}</h2>
-              <p className="text-sm text-slate-500">
-                {progress.points_into_level} / {progress.points_per_level}{" "}
-                points to next level
-              </p>
+          <section className="card p-6">
+            <div className="flex items-center gap-4">
+              <div className="level-bubble" aria-hidden="true">
+                {progress.level}
+              </div>
+              <div className="flex-1">
+                <h2 className="text-2xl font-semibold">
+                  Level {progress.level}
+                </h2>
+                <p className="text-sm text-ink-soft">
+                  {progress.points_into_level} / {progress.points_per_level}{" "}
+                  points to level {progress.level + 1}
+                </p>
+              </div>
             </div>
-            <div className="mt-3 h-4 overflow-hidden rounded-full bg-slate-200">
-              <div
-                className="h-full rounded-full bg-emerald-500 transition-all"
-                style={{ width: `${pct}%` }}
-              />
+            <div
+              className="track mt-4"
+              role="progressbar"
+              aria-label="Progress to next level"
+              aria-valuenow={pct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div className="fill" style={{ width: `${pct}%` }} />
             </div>
-            <p className="mt-4 text-sm text-slate-600">
+            <p className="mt-4 text-sm text-ink-soft">
               {progress.week_points} points this week
             </p>
             {progress.prizes_earned.length > 0 && (
-              <ul className="mt-3 space-y-1">
+              <ul className="mt-3 space-y-2">
                 {progress.prizes_earned.map((p) => (
-                  <li
-                    key={p.prize}
-                    className="rounded-md bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800"
-                  >
-                    Prize earned: {p.prize}
+                  <li key={p.prize} className="prize">
+                    ★ Prize earned: {p.prize}
                   </li>
                 ))}
               </ul>
@@ -106,9 +114,14 @@ export default function KidPage() {
         )}
 
         <section>
-          <h2 className="mb-3 text-lg font-semibold">Today&apos;s chores</h2>
+          <h2 className="mb-3 text-xl font-semibold">Today&apos;s chores</h2>
+          {allDone && (
+            <p className="mb-3 rounded-2xl bg-[var(--success-soft)] p-4 text-center font-bold text-[var(--success-ink)]">
+              All done for today. Great job!
+            </p>
+          )}
           {chores.length === 0 && (
-            <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-500">
+            <p className="card p-6 text-center text-ink-soft">
               Nothing to do today.
             </p>
           )}
@@ -116,11 +129,11 @@ export default function KidPage() {
             {chores.map((c) => (
               <li
                 key={c.instance_id}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4"
+                className="card flex items-center justify-between p-4"
               >
                 <div>
-                  <p className="font-medium">{c.title}</p>
-                  <p className="text-sm text-slate-500">
+                  <p className="font-bold">{c.title}</p>
+                  <p className="text-sm text-ink-soft">
                     {c.points} {c.points === 1 ? "point" : "points"}
                   </p>
                 </div>
@@ -128,20 +141,16 @@ export default function KidPage() {
                   <button
                     onClick={() => complete(c.instance_id)}
                     disabled={busyId === c.instance_id}
-                    className="rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+                    className="btn btn-success"
                   >
-                    Done
+                    Done!
                   </button>
                 )}
                 {c.status === "done" && (
-                  <span className="rounded-full bg-amber-100 px-3 py-1 text-sm text-amber-800">
-                    Waiting for parent
-                  </span>
+                  <span className="badge badge-warn">Waiting for parent</span>
                 )}
                 {c.status === "approved" && (
-                  <span className="rounded-full bg-emerald-100 px-3 py-1 text-sm text-emerald-800">
-                    Approved
-                  </span>
+                  <span className="badge badge-success">Approved</span>
                 )}
               </li>
             ))}

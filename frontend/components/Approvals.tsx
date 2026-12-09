@@ -28,25 +28,23 @@ export default function Approvals({
   }
 
   if (approvals.length === 0) {
-    return <p className="text-slate-500">Nothing waiting for approval.</p>;
+    return <p className="text-ink-soft">Nothing waiting for approval.</p>;
   }
 
   return (
     <div className="space-y-3">
-      {error && (
-        <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>
-      )}
+      {error && <p className="notice">{error}</p>}
       <ul className="space-y-2">
         {approvals.map((a) => (
           <li
             key={a.instance_id}
-            className="flex items-center justify-between rounded-lg border border-slate-200 p-3"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-line bg-surface2 p-3"
           >
             <div>
-              <p className="font-medium">
+              <p className="font-bold">
                 {a.kid_name}: {a.title}
               </p>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-ink-soft">
                 {a.points} {a.points === 1 ? "point" : "points"} · {a.due_date}
               </p>
             </div>
@@ -54,14 +52,14 @@ export default function Approvals({
               <button
                 onClick={() => act(a.instance_id, "reject")}
                 disabled={busyId === a.instance_id}
-                className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100 disabled:opacity-50"
+                className="btn btn-ghost btn-sm"
               >
                 Send back
               </button>
               <button
                 onClick={() => act(a.instance_id, "approve")}
                 disabled={busyId === a.instance_id}
-                className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+                className="btn btn-success btn-sm"
               >
                 Approve
               </button>

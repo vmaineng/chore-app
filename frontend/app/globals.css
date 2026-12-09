@@ -1,26 +1,316 @@
 @import "tailwindcss";
 
+/* ---------- Color tokens: light (default) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --page: #fff7e8;
+  --dot: #f7e7c6;
+  --surface: #ffffff;
+  --surface2: #f5eeff;
+  --line: #e3d6f7;
+  --ink: #2b1b54;
+  --ink-soft: #6a5a94;
+
+  --primary: #6c3ff5;
+  --primary-edge: #4b27b8;
+  --on-primary: #ffffff;
+
+  --success: #20c997;
+  --success-edge: #0e9c74;
+  --on-success: #052e24;
+
+  --accent: #ffc93c;
+  --accent-edge: #d99a00;
+  --on-accent: #3b2a00;
+  --pink: #ff7eb6;
+
+  --danger: #e11d48;
+  --danger-edge: #9f1239;
+  --on-danger: #ffffff;
+
+  --success-soft: #d5f7ea;
+  --success-ink: #0b6b4f;
+  --warn-soft: #ffefc0;
+  --warn-ink: #7a4f00;
+  --danger-soft: #ffe1e8;
+  --danger-ink: #9f1239;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---------- Dark: explicit choice ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #150f2e;
+  --dot: #1e1745;
+  --surface: #221a45;
+  --surface2: #2c2257;
+  --line: #43377a;
+  --ink: #f6f1ff;
+  --ink-soft: #bdb2e3;
+
+  --primary: #a78bff;
+  --primary-edge: #6f4fd8;
+  --on-primary: #140a3a;
+
+  --success: #3ddbaa;
+  --success-edge: #1fa27b;
+  --on-success: #04261d;
+
+  --accent: #ffd23f;
+  --accent-edge: #c99700;
+  --on-accent: #3b2a00;
+  --pink: #ff8dc0;
+
+  --danger: #e11d48;
+  --danger-edge: #8a0f2e;
+  --on-danger: #ffffff;
+
+  --success-soft: #12403a;
+  --success-ink: #7bf0cb;
+  --warn-soft: #4a3b12;
+  --warn-ink: #ffd866;
+  --danger-soft: #4a1628;
+  --danger-ink: #ffa3b6;
 }
 
+/* ---------- Dark: follow the device unless the user picked light ---------- */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --page: #150f2e;
+    --dot: #1e1745;
+    --surface: #221a45;
+    --surface2: #2c2257;
+    --line: #43377a;
+    --ink: #f6f1ff;
+    --ink-soft: #bdb2e3;
+
+    --primary: #a78bff;
+    --primary-edge: #6f4fd8;
+    --on-primary: #140a3a;
+
+    --success: #3ddbaa;
+    --success-edge: #1fa27b;
+    --on-success: #04261d;
+
+    --accent: #ffd23f;
+    --accent-edge: #c99700;
+    --on-accent: #3b2a00;
+    --pink: #ff8dc0;
+
+    --danger: #e11d48;
+    --danger-edge: #8a0f2e;
+    --on-danger: #ffffff;
+
+    --success-soft: #12403a;
+    --success-ink: #7bf0cb;
+    --warn-soft: #4a3b12;
+    --warn-ink: #ffd866;
+    --danger-soft: #4a1628;
+    --danger-ink: #ffa3b6;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lets Tailwind utilities like bg-surface, text-ink, border-line work */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  body {
+    background-color: var(--page);
+    background-image: radial-gradient(var(--dot) 2px, transparent 2px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font-family: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 0 var(--line);
+  }
+
+  .btn {
+    --edge: var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--edge);
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--edge);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .btn-sm {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.875rem;
+  }
+  .btn-primary {
+    --edge: var(--primary-edge);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .btn-success {
+    --edge: var(--success-edge);
+    background: var(--success);
+    color: var(--on-success);
+  }
+  .btn-ghost {
+    --edge: var(--line);
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .input {
+    width: 100%;
+    background: var(--surface2);
+    border: 2px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 0.55rem 0.8rem;
+    color: var(--ink);
+  }
+  .input:focus {
+    outline: 3px solid var(--primary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+  }
+
+  .badge {
+    display: inline-block;
+    border-radius: 9999px;
+    padding: 0.15rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .badge-warn {
+    background: var(--warn-soft);
+    color: var(--warn-ink);
+  }
+  .badge-success {
+    background: var(--success-soft);
+    color: var(--success-ink);
+  }
+  .badge-danger {
+    background: var(--danger-soft);
+    color: var(--danger-ink);
+  }
+
+  .prize {
+    background: var(--warn-soft);
+    color: var(--warn-ink);
+    border-radius: 1rem;
+    padding: 0.5rem 0.9rem;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  .notice {
+    background: var(--danger-soft);
+    color: var(--danger-ink);
+    border-radius: 1rem;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+  }
+
+  .track {
+    height: 1.1rem;
+    border-radius: 9999px;
+    background: var(--surface2);
+    border: 2px solid var(--line);
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--pink), var(--accent));
+    transition: width 0.4s ease;
+  }
+
+  .level-bubble {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    box-shadow: 0 4px 0 var(--accent-edge);
+  }
+
+  .alert-banner {
+    background: var(--danger);
+    color: var(--on-danger);
+    border-radius: 1.25rem;
+    box-shadow: 0 5px 0 var(--danger-edge);
+    animation: wiggle 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-banner {
+    animation: none;
+  }
+  .btn,
+  .fill {
+    transition: none;
+  }
 }
