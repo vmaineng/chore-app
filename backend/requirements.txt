@@ -6,3 +6,4 @@ alembic
 pydantic-settings
 tzdata
 boto3
+pyjwt[crypto]

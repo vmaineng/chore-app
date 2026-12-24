@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.routes import router
+from app.routes_auth import router as auth_router
 from app.routes_dashboard import router as dashboard_router
 
 app = FastAPI(title="Chore App API")
@@ -18,6 +19,7 @@ app.add_middleware(
 
 app.include_router(router)
 app.include_router(dashboard_router)
+app.include_router(auth_router)
 
 
 @app.get("/health")
